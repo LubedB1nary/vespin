@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vespin — fly through the lab</title>
+  <meta name="description" content="Scroll to fly through Vespin: a research lab where biology meets AI — from field samples to a proven platform." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root, .sw-root {
+      --sw-bg: #F6F3EE;            /* porcelain — quiet, gallery-neutral */
+      --sw-ink: #111418;           /* near-black ink */
+      --sw-ink-soft: #6B7280;
+      --sw-accent: #0E7C66;        /* deep emerald — single signal color */
+      --sw-font-display: 'Space Grotesk', ui-sans-serif, sans-serif;
+      --sw-font-body: 'Inter', ui-sans-serif, -apple-system, sans-serif;
+      font-family: var(--sw-font-body);
+    }
+    /* ---------- Navbar: floating glass pill ---------- */
+    .sw-topbar{
+      top: 14px !important; left: 50% !important; right: auto !important;
+      transform: translateX(-50%);
+      width: min(920px, calc(100vw - 32px));
+      height: 54px; padding: 0 10px 0 20px !important;
+      border-radius: 999px;
+      background: color-mix(in srgb, #F6F3EE 55%, transparent);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+      box-shadow: 0 6px 32px rgba(17,20,24,.10), inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent);
+    }
+    .sw-topbar::before{ display:none; }
+    .sw-brand{ gap: 10px !important; }
+    .sw-brand__logo{
+      width: 18px !important; height: 18px !important;
+      border-radius: 0 !important; box-shadow: none !important; object-fit: contain !important;
+    }
+    .sw-brand__name{
+      font-family:'Space Grotesk', sans-serif !important;
+      font-size: .95rem !important; font-weight: 600 !important; letter-spacing: .02em;
+    }
+    .sw-nav{
+      background: transparent !important; border: 0 !important;
+      -webkit-backdrop-filter: none; backdrop-filter: none; gap: 2px !important; padding: 0 !important;
+    }
+    .sw-nav__item{
+      font-family:'Inter', sans-serif !important;
+      font-size: .8rem !important; font-weight: 500 !important; padding: 7px 13px !important;
+      color: #6B7280 !important; border-radius: 999px !important;
+      background: transparent !important; border: 0 !important;
+      transition: color .2s, background .2s !important;
+    }
+    .sw-nav__item:hover{ color: #111418 !important; }
+    .sw-nav__item.is-active{ color: #111418 !important;
+      background: color-mix(in srgb,#111418 7%, transparent) !important; }
+    .sw-topcta{
+      font-family:'Inter', sans-serif;
+      background: #111418; color: #F6F3EE !important;
+      padding: 9px 18px; border-radius: 999px; font-size: .8rem; font-weight: 500;
+      text-decoration: none; letter-spacing: .01em;
+      transition: opacity .18s ease; box-shadow: none;
+    }
+    .sw-topcta:hover{ opacity: .85; transform: none; box-shadow: none; }
+    @media (max-width: 860px){ .sw-topbar{ width: calc(100vw - 24px); padding-left: 16px !important; } }
+
+    /* ---------- Marketing site below the flight ---------- */
+    .mk{ background:#F6F3EE; color:#111418;
+      font-family: 'Inter', ui-sans-serif, -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+    .mk h2{ font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-.02em; }
+    .mk *{ box-sizing:border-box; }
+    .mk-wrap{ max-width:1120px; margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+    .mk-eyebrow{ text-transform:uppercase; letter-spacing:.14em; font-size:.74rem; font-weight:700; color:#0E7C66; }
+    .mk h2{ font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.12; margin:.5rem 0 1rem; letter-spacing:-.02em; }
+    .mk p.lead{ color:#6B7280; font-size:1.06rem; line-height:1.65; max-width:56ch; }
+
+    .mk-section{ padding: clamp(64px,9vw,120px) 0; }
+    .mk-section + .mk-section{ border-top:1px solid color-mix(in srgb,#111418 7%, transparent); }
+
+    .mk-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
+    @media (max-width:860px){ .mk-grid{ grid-template-columns:1fr; } }
+    .mk-card{
+      background:#fff; border:1px solid color-mix(in srgb,#111418 7%, transparent);
+      border-radius:16px; padding:26px; transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .mk-card:hover{ transform:translateY(-3px); box-shadow:0 16px 40px rgba(27,58,75,.09); }
+    .mk-card .ic{ width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+      background:color-mix(in srgb,#0E7C66 16%, transparent); margin-bottom:16px; font-size:1.1rem; }
+    .mk-card h3{ margin:0 0 8px; font-size:1.05rem; letter-spacing:-.01em; }
+    .mk-card p{ margin:0; color:#6B7280; font-size:.92rem; line-height:1.6; }
+
+    .mk-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+    @media (max-width:860px){ .mk-stats{ grid-template-columns:repeat(2,1fr); } }
+    .mk-stat b{ display:block; font-size:clamp(1.9rem,3.6vw,2.8rem); letter-spacing:-.03em; }
+    .mk-stat span{ color:#6B7280; font-size:.88rem; }
+
+    .mk-quote{ text-align:center; max-width:760px; margin:0 auto; }
+    .mk-quote blockquote{ margin:0; font-size:clamp(1.2rem,2.4vw,1.7rem); line-height:1.45; letter-spacing:-.01em; font-weight:500; }
+    .mk-quote cite{ display:block; margin-top:18px; font-style:normal; color:#6B7280; font-size:.9rem; }
+
+    .mk-cta{
+      background:#111418; color:#F6F3EE; border-radius:24px; text-align:center;
+      padding:clamp(48px,7vw,88px) clamp(24px,5vw,64px);
+    }
+    .mk-cta h2{ color:#F6F3EE; }
+    .mk-cta p{ color:color-mix(in srgb,#F6F3EE 70%, transparent); max-width:52ch; margin:0 auto 28px; line-height:1.6; }
+    .mk-btn{ display:inline-block; text-decoration:none; font-weight:600; font-size:.95rem;
+      padding:13px 26px; border-radius:999px; }
+    .mk-btn--light{ background:#0E7C66; color:#fff; margin-right:12px; }
+    .mk-btn--ghost{ border:1px solid color-mix(in srgb,#F6F3EE 40%, transparent); color:#F6F3EE; }
+
+    .mk-footer{ padding:44px 0 60px; }
+    .mk-footer .row{ display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .mk-footer .brand{ display:flex; align-items:center; gap:10px; font-weight:700; }
+    .mk-footer .brand img{ width:20px; height:20px; }
+    .mk-footer nav{ display:flex; gap:22px; }
+    .mk-footer a{ color:#6B7280; text-decoration:none; font-size:.88rem; }
+    .mk-footer a:hover{ color:#111418; }
+    .mk-footer .fine{ margin-top:26px; color:color-mix(in srgb,#6B7280 70%, transparent); font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world">
+    <section data-sw-seo>
+      <h1>Science, compounded.</h1>
+      <p>Vespin is a research lab where biology meets AI — from field samples to sequenced data to trained models to validated results, one continuous pipeline.</p>
+      <h2>Where questions begin — It starts in the field.</h2>
+      <p>Samples, sensors, and drones bring the real world back to the bench.</p>
+      <h2>Base-pair resolution — Biology, read closely.</h2>
+      <p>Sequencers and robotic pipelines turn every sample into clean, structured data.</p>
+      <h2>Where the models live — Compute that keeps up.</h2>
+      <p>Our own data hall trains the models that read what the lab writes.</p>
+      <h2>Models meet molecules — Discovery, together.</h2>
+      <p>Scientists and models explore structure and mechanism side by side.</p>
+      <h2>And it all pours into — The Vespin platform.</h2>
+      <p>One benchtop instrument carrying the whole pipeline inside it.</p>
+      <p><a href="#demo">Request a demo</a> · <a href="#pipeline">Learn more</a></p>
+    </section>
+  </div>
+
+  <!-- ===================== Marketing site below the flight ===================== -->
+  <main class="mk">
+    <section class="mk-section" id="pipeline">
+      <div class="mk-wrap">
+        <span class="mk-eyebrow">The pipeline</span>
+        <h2>One loop, from soil to signal.</h2>
+        <p class="lead">Everything you just flew through is one system. Samples become sequences, sequences train models, and models propose the next experiment — one continuous loop.</p>
+        <div class="mk-grid">
+          <div class="mk-card"><div class="ic">🧭</div><h3>Field collection</h3><p>Sensor-tagged sampling with full chain of custody — every specimen arrives with its context attached.</p></div>
+          <div class="mk-card"><div class="ic">🧬</div><h3>Automated wet lab</h3><p>Robotic prep and sequencing produce clean, structured, model-ready data — not spreadsheets of maybes.</p></div>
+          <div class="mk-card"><div class="ic">⚡</div><h3>In-house compute</h3><p>Models train next door to the lab that feeds them. No queue, no egress, no waiting on someone else's cloud.</p></div>
+          <div class="mk-card"><div class="ic">🔎</div><h3>Human + model discovery</h3><p>Scientists steer, models search. Structure, mechanism, and hypothesis — explored side by side.</p></div>
+          <div class="mk-card"><div class="ic">🌱</div><h3>Validated results</h3><p>Every prediction earns its way out through real assays and real numbers before it ships.</p></div>
+          <div class="mk-card"><div class="ic">📦</div><h3>The platform</h3><p>The whole loop, condensed into one benchtop instrument you can put in your own lab.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-section">
+      <div class="mk-wrap">
+        <div class="mk-stats">
+          <div class="mk-stat"><b>48h</b><span>sample → sequence → model</span></div>
+          <div class="mk-stat"><b>2.4M</b><span>specimens processed</span></div>
+          <div class="mk-stat"><b>91%</b><span>validated prediction rate</span></div>
+          <div class="mk-stat"><b>12×</b><span>faster than manual discovery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-section">
+      <div class="mk-wrap mk-quote">
+        <span class="mk-eyebrow">From the field</span>
+        <blockquote>“Vespin closed the loop we'd been drawing on whiteboards for a decade — the model suggests, the data answers, and nobody argues with the data.”</blockquote>
+        <cite>Head of R&amp;D, agricultural genomics partner</cite>
+      </div>
+    </section>
+
+    <section class="mk-section" id="demo">
+      <div class="mk-wrap">
+        <div class="mk-cta">
+          <span class="mk-eyebrow">Get started</span>
+          <h2>Put the pipeline on your bench.</h2>
+          <p>See the platform run your samples end to end — from raw specimen to validated call — in a live session with our team.</p>
+          <a class="mk-btn mk-btn--light" href="#">Request a demo</a>
+          <a class="mk-btn mk-btn--ghost" href="#top">Fly through again</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mk-footer">
+      <div class="mk-wrap">
+        <div class="row">
+          <div class="brand"><img src="assets/logo.svg" alt="Vespin logo" /> Vespin</div>
+          <nav>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#demo">Demo</a>
+            <a href="#">Research</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </nav>
+        </div>
+        <div class="fine">© 2026 Vespin Research. Science, compounded.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Vespin', href: '#top', logo: 'assets/logo.svg' },
+      cta: { label: 'Request a demo', href: '#demo' },
+      hint: 'scroll to fly in',
+      diveScroll: 2.2,
+      connScroll: 1.6,
+      crossfade: 0.22,   // wider seam dissolve — previz clips drift slightly at seams
+      sections: [
+        {
+          id: 'field', label: 'Field Station',
+          still: 'assets/field.webp',
+          poster: 'assets/field-poster.webp',
+          clip: 'assets/vid/field.mp4',
+          clipMobile: 'assets/vid/field-m.mp4',
+          posterMobile: 'assets/field-poster-m.webp',
+          accent: '#0E7C66',
+          scroll: 2.6, linger: 0.4,
+          eyebrow: 'Where questions begin',
+          title: 'It starts in the field.',
+          body: 'Samples, sensors, and drones bring the real world back to the bench.',
+          tags: ['Field-collected', 'Sensor-tagged'],
+          more: [
+            { eyebrow:'Chain of custody', title:'Context travels with the sample.',
+              body:'Every specimen is sensor-tagged at collection — GPS, soil temp, humidity, time of day — so nothing arrives at the bench as an anonymous tube.' },
+            { eyebrow:'Coverage', title:'Forty sites, one protocol.',
+              body:'Standardised kits and drone survey routes mean a sample from any site is directly comparable to every other.' },
+          ],
+        },
+        {
+          id: 'wetlab', label: 'Wet Lab',
+          still: 'assets/wetlab.webp',
+          poster: 'assets/wetlab-poster.webp',
+          clip: 'assets/vid/wetlab.mp4',
+          clipMobile: 'assets/vid/wetlab-m.mp4',
+          posterMobile: 'assets/wetlab-poster-m.webp',
+          accent: '#0E7C66',
+          scroll: 2.4, linger: 0.35,
+          eyebrow: 'Base-pair resolution',
+          title: 'Biology, read closely.',
+          body: 'Sequencers and robotic pipelines turn every sample into clean, structured data.',
+          tags: ['Sequenced', 'Robot-handled'],
+          more: [
+            { eyebrow:'Automation', title:'Hands off the pipette.',
+              body:'Robotic prep runs the same protocol at 3am as at 3pm — the variance you see in the data is biology, not technique.' },
+            { eyebrow:'Throughput', title:'Sequenced within the day.',
+              body:'Samples logged before noon are base-called and quality-gated before the lab lights go off.' },
+          ],
+        },
+        {
+          id: 'datahall', label: 'Data Hall',
+          still: 'assets/datahall.webp',
+          poster: 'assets/datahall-poster.webp',
+          clip: 'assets/vid/datahall.mp4',
+          clipMobile: 'assets/vid/datahall-m.mp4',
+          posterMobile: 'assets/datahall-poster-m.webp',
+          accent: '#0E7C66',
+          scroll: 2.0,
+          eyebrow: 'Where the models live',
+          title: 'Compute that keeps up.',
+          body: 'Our own data hall trains the models that read what the lab writes.',
+          tags: ['In-house GPUs'],
+          more: [
+            { eyebrow:'Locality', title:'No egress, no queue.',
+              body:'Training runs sit metres from the instruments that produced the data. Nothing crosses a billing boundary to become useful.' },
+            { eyebrow:'Scale', title:'Built for the whole corpus.',
+              body:'Every sample Vespin has ever sequenced stays hot and trainable — we do not sample down to fit a budget.' },
+          ],
+        },
+        {
+          id: 'studio', label: 'Discovery Studio',
+          still: 'assets/studio.webp',
+          poster: 'assets/studio-poster.webp',
+          clip: 'assets/vid/studio.mp4',
+          clipMobile: 'assets/vid/studio-m.mp4',
+          posterMobile: 'assets/studio-poster-m.webp',
+          accent: '#0E7C66',
+          scroll: 2.4, linger: 0.4,
+          eyebrow: 'Models meet molecules',
+          title: 'Discovery, together.',
+          body: 'Scientists and models explore structure and mechanism side by side.',
+          tags: ['Human + model'],
+          more: [
+            { eyebrow:'Interpretability', title:'Answers you can interrogate.',
+              body:'Every prediction ships with the structural evidence behind it, so a scientist can agree, disagree, or design the experiment that settles it.' },
+            { eyebrow:'The loop', title:'Hypotheses go back to the bench.',
+              body:'What the model proposes becomes next week\u2019s assay queue — the pipeline runs in both directions.' },
+          ],
+        },
+        {
+          id: 'finale', label: 'The Platform',
+          still: 'assets/finale.webp',
+          poster: 'assets/finale-poster.webp',
+          clip: 'assets/vid/finale.mp4',
+          clipMobile: 'assets/vid/finale-m.mp4',
+          posterMobile: 'assets/finale-poster-m.webp',
+          accent: '#111418',
+          scroll: 2.8, linger: 0.5,
+          eyebrow: 'And it all pours into',
+          title: 'The Vespin platform.',
+          body: 'One benchtop instrument carrying the whole pipeline inside it.',
+          tags: [],
+          more: [
+            { eyebrow:'Deployment', title:'It fits on a bench.',
+              body:'The whole pipeline — prep, read, infer — condensed into one instrument that installs in an afternoon.' },
+            { eyebrow:'Support', title:'The lab comes with it.',
+              body:'Our scientists stay on the loop with your team: protocol tuning, model updates, and validation review every quarter.' },
+          ],
+          cta: { primary: { label: 'Request a demo', href: '#demo' },
+                 secondary: { label: 'See the pipeline', href: '#pipeline' } },
+        },
+      ],
+      connectors: [
+        'assets/vid/conn1.mp4',
+        'assets/vid/conn2.mp4',
+        'assets/vid/conn3.mp4',
+        'assets/vid/conn4.mp4',
+      ],
+      connectorsMobile: [
+        'assets/vid/conn1-m.mp4',
+        'assets/vid/conn2-m.mp4',
+        'assets/vid/conn3-m.mp4',
+        'assets/vid/conn4-m.mp4',
+      ],
+      // Transit copy — shown mid-flight during each connector (index-matched)
+      transitions: [
+        { eyebrow: 'From the field', title: 'Every sample tells a story.',
+          body: 'Chain-of-custody from hillside to bench — context travels with the specimen.' },
+        { eyebrow: 'From bench to compute', title: 'Data with nowhere to wait.',
+          body: 'Sequences stream straight from the lab floor into training.' },
+        { eyebrow: 'From compute to insight', title: 'Models that ask better questions.',
+          body: 'Every training run ends with a new hypothesis worth testing.' },
+        { eyebrow: 'Everything, distilled', title: 'The whole loop. One box.',
+          body: '' },
+      ],
+    });
+  </script>
+</body>
+</html>
